@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!--Developed by real_eldho-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MGM WORLD x AGNI MC</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:linear-gradient(135deg,#020617,#0f172a);color:white;overflow-x:hidden;}
+
+header{text-align:center;padding:70px 20px;animation:fadeIn 1.5s ease;}
+
+.mgm{color:#38bdf8;text-shadow:0 0 15px #0ea5e9;}
+.agni{color:#ef4444;text-shadow:0 0 15px #dc2626;}
+
+header h1{font-size:3rem;}
+header p{opacity:.7;margin-top:10px;}
+
+.container{max-width:1000px;margin:auto;padding:20px;}
+
+.card{
+ background:rgba(255,255,255,0.05);
+ backdrop-filter:blur(12px);
+ border:1px solid rgba(255,255,255,0.1);
+ padding:25px;
+ border-radius:16px;
+ margin-bottom:20px;
+ transition:.4s;
+ animation:fadeUp 1s ease;
+}
+.card:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 0 25px rgba(59,130,246,0.4);} 
+
+h2{margin-bottom:10px;color:#38bdf8;}
+
+.ip-box{
+ background:#020617;
+ padding:12px;
+ border-radius:8px;
+ margin-top:10px;
+ font-family:monospace;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+button{
+ background:linear-gradient(90deg,#22c55e,#3b82f6);
+ border:none;
+ padding:8px 12px;
+ border-radius:6px;
+ color:white;
+ cursor:pointer;
+ font-size:12px;
+}
+button:hover{opacity:.8;}
+
+.discord-btn{
+ display:inline-block;
+ margin-top:15px;
+ padding:12px 20px;
+ background:linear-gradient(90deg,#5865F2,#7289da);
+ border-radius:8px;
+ text-decoration:none;
+ color:white;
+ transition:.3s;
+}
+.discord-btn:hover{transform:scale(1.05);box-shadow:0 0 15px #5865F2;}
+
+footer{text-align:center;padding:20px;border-top:1px solid rgba(255,255,255,0.1);margin-top:40px;font-size:14px;}
+.designer{font-size:10px;opacity:.5;margin-top:10px;}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1><span class="mgm">MGM WORLD</span> x <span class="agni">AGNI MC</span></h1>
+<p>The Ultimate Next-Gen Minecraft Server Experience</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🔥 About the Server</h2>
+
+<p>
+Welcome to <b>MGM WORLD x AGNI MC</b> — a next-generation Minecraft server developed by Kerala gamers, for Kerala gamers 🌴. This server is designed to deliver a smooth, competitive, and community-driven multiplayer experience.
+</p>
+
+<p>
+💠 Built and managed by Kerala-based creators<br>
+💠 Supports both English and Malayalam-speaking players<br>
+💠 Friendly, active, and growing community<br>
+💠 High-performance servers for lag-free gameplay<br>
+💠 Regular updates, events, and competitions<br>
+💠 Multiple gameplay styles: Survival, PvP, grinding & more<br>
+💠 Safe, moderated, and fair environment
+</p>
+
+<p>
+Our Discord community and in-game experience support both <b>English</b> and <b>Malayalam</b>, making it easy for every player to communicate, team up, and enjoy the game comfortably.
+</p>
+
+<p>
+Whether you're just starting out or already a pro, MGM WORLD x AGNI MC gives you the perfect platform to build, compete, and grow.
+</p>
+
+</div>
+
+<div class="card">
+<h2>🌐 Server IP Details</h2>
+
+<p><strong>Java Edition:</strong></p>
+<div class="ip-box">
+<span id="javaIP">not ready yet</span>
+<button onclick="copyText('javaIP')">Copy</button>
+</div>
+
+<p style="margin-top:10px;"><strong>Bedrock Edition:</strong></p>
+<div class="ip-box">
+<span id="bedrockIP">not ready yet</span>
+<button onclick="copyText('bedrockIP')">Copy</button>
+</div>
+<div class="ip-box">
+<span id="bedrockPort">not ready yet</span>
+<button onclick="copyText('bedrockPort')">Copy</button>
+</div>
+
+ <div id="mcstatus">Loading...</div>
+
+<script>
+fetch("https://api.mcstatus.io/v2/status/java/YOUR_SERVER_IP")
+  .then(res => res.json())
+  .then(data => {
+    if (data.online) {
+      document.getElementById("mcstatus").innerHTML =
+        "🟢 Online | 👥 " + data.players.online + "/" + data.players.max;
+    } else {
+      document.getElementById("mcstatus").innerHTML = "🔴 Offline";
+    }
+  });
+</script>
+
+</div>
+
+<div class="card">
+<h2>💬 Discord Community</h2>
+<p>Join our active Discord community for updates, events, and chat.</p>
+<a href="https://discord.gg/9CwhrTUBQC" target="_blank" class="discord-btn">Join Community</a>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 MGM WORLD x AGNI MC</p>
+<div class="designer">Website designed by @real_eldho</div>
+</footer>
+
+<script>
+function copyText(id){
+  const text=document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text);
+  alert('Copied: '+text);
+}
+</script>
+
+</body>
+</html>
